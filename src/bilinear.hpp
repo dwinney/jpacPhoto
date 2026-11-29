@@ -14,7 +14,6 @@
 #ifndef BILINEAR_HPP
 #define BILINEAR_HPP
 
-#include "constants.hpp"
 #include "contract.hpp"
 #include "lorentz_tensor.hpp"
 #include "dirac_spinor.hpp"

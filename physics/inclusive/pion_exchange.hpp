@@ -11,9 +11,12 @@
 #ifndef PION_EXCHANGE_HPP       
 #define PION_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "semi_inclusive.hpp"
 #include "inclusive/piN_xsection.hpp"
+
+using namespace jpacUtils;
 
 namespace jpacPhoto
 {
@@ -51,17 +54,17 @@ namespace jpacPhoto
                 double M2, K, P_pi;
                 if (_regge)
                 {
-                    if (is_zero(_x - 1)) return 0;
+                    if (is_zero(_x - 1.)) return 0;
 
                     M2    = M2fromTX(s, t, xm2);
                     P_pi  = regge_propagator();
-                    K     = (1 - _x);
+                    K     = (1. - _x);
                 }
                 else 
                 {
                     M2    = xm2;
-                    P_pi  = 1 / (M2_PION - t);
-                    K     = sqrt(kallen(M2, t, M2_PROTON)/kallen(s, 0., M2_PROTON));
+                    P_pi  = 1. / (M_PION*M_PION - t);
+                    K     = sqrt(kallen(M2, t, M_PROTON*M_PROTON)/kallen(s, 0., M_PROTON*M_PROTON));
 
                 };
 
@@ -70,7 +73,7 @@ namespace jpacPhoto
                 // Total cross-section always gets the physical M2 
                 double  sigmatot  = _sigma(M2, t) * 1E6; // in nb
                 
-                return K/(16*PI*PI*PI) * pow(coupling()*P_pi, 2) * sigmatot;
+                return K/(16.*PI*PI*PI) * pow(coupling()*P_pi, 2) * sigmatot;
             };
 
             static const int kNotReggeized = 0;
@@ -86,10 +89,10 @@ namespace jpacPhoto
             inline double coupling()
             {
                 // Exponential form factor
-                double beta_pi =  exp((_t - TMINfromM2(_s, M2_PROTON))/_lamPi/_lamPi);
+                double beta_pi =  exp((_t - TMINfromM2(_s, M_PROTON*M_PROTON))/_lamPi/_lamPi);
 
                 // Scalar coupling
-                double T_pi    = (_g/sqrt(_mX2)) * (_mX2 - _t)/2;
+                double T_pi    = (_g/sqrt(_mX2)) * (_mX2 - _t)/2.;
 
                 return beta_pi * T_pi ;
             };
@@ -105,7 +108,7 @@ namespace jpacPhoto
                 // Half angle factor
                 complex xi = (1. + exp(-I*PI*alpha))/2.;
 
-                complex result = _alphap * xi * cgamma(-alpha) * pow(1 - _x, -alpha);
+                complex result = _alphap * xi * cgamma(-alpha) * pow(1. - _x, -alpha);
                 return std::abs(result);
             };
 
@@ -121,7 +124,7 @@ namespace jpacPhoto
 
             // Pion regge trajectory parameters
             double _alphap = 0.7;
-            double _alpha0 = -M2_PION*0.7;
+            double _alpha0 = -M_PION*M_PION*0.7;
         };
     };
 };

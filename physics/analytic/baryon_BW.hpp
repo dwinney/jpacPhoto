@@ -9,7 +9,7 @@
 #ifndef BARYON_BW_HPP
 #define BARYON_BW_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 

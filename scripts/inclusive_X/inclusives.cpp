@@ -16,6 +16,7 @@
 // ------------------------------------------------------------------------------
 
 #include "jpacUtils/plotter.hpp"
+#include "jpacUtils/pdg.hpp"
 #include "inclusive/vector_exchange.hpp"
 #include "regge/vector_exchange.hpp"
 #include "covariant/photon_exchange.hpp"

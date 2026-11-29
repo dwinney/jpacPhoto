@@ -14,7 +14,8 @@
 #ifndef REGGEON_EXCHANGE_HPP
 #define REGGEON_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 
@@ -22,6 +23,8 @@ namespace jpacPhoto
 {
     namespace regge
     {
+        using namespace jpacUtils;
+
         class reggeon_exchange : public raw_amplitude
         {
             public:
@@ -106,18 +109,18 @@ namespace jpacPhoto
             inline complex propagator()
             {
                 double alpha = _alpha0 + _alphaP * _t;
-                complex sigf = (_signature + exp(-I*PI*alpha))/2.;
+                complex sigf = (double(_signature) + exp(-I*PI*alpha))/2.;
 
                 if (_option == k2018_Model)
                 {
                     // Ghost killing factor for natural exchanges
                     double gf = (_naturality == +1) ? alpha / _alpha0 : 1.; 
-                    if (is_zero(gf)) gf = 1/_alpha0/PI; // Treat the pole at alpha(t) = 0 special
+                    if (is_zero(gf)) gf = 1./_alpha0/PI; // Treat the pole at alpha(t) = 0 special
 
                     // This model has poles at alpha = integer
                     // to allow us to integrate over all phase space
                     // we will saturate alpha in the propagator at -t = 2 GeV^-2
-                    if (-_t > 2) gf /= sin(PI*(_alpha0+_alphaP*(-2)));
+                    if (-_t > 2.) gf /= sin(PI*(_alpha0-2.*_alphaP));
                     else gf /= sin(PI*alpha);
 
                     return -_alphaP*sigf*gf*PI*pow(_s/_s0, alpha);
@@ -125,7 +128,7 @@ namespace jpacPhoto
 
                 bool if_remove_zero = (_remove_zero && _lamT == -_lamR);
                 int ell = (_naturality < 0 || if_remove_zero) ?  0 : 1;
-                return pow(-1, 1+ell)*_naturality*sigf*cgamma(ell-alpha)*pow(_alphaP*_s, alpha);               
+                return pow(-1., 1+ell)*double(_naturality)*sigf*cgamma(ell-alpha)*pow(_alphaP*_s, alpha);               
             };
 
             inline double top()

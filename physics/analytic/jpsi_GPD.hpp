@@ -15,12 +15,13 @@
 #ifndef JPSI_GPD_HPP
 #define JPSI_GPD_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 
-namespace jpacPhoto { namespace analytic {
+using namespace jpacUtils;
 
+namespace jpacPhoto { namespace analytic {
     class jpsi_GPD : public raw_amplitude
     {
         public: 
@@ -85,7 +86,7 @@ namespace jpacPhoto { namespace analytic {
         inline complex G()
         {
             double xi2  = pow((_mX*_mX - _t)/(_s - _u), 2);
-            double tau2 = _t/(4*M2_PROTON); 
+            double tau2 = _t/(4*M_PROTON*M_PROTON); 
 
             complex helstruct = (_lamT == _lamR) ? _lamT*csqrt((tau2 - 1.)*xi2 - tau2)*(4*xi2)*C()
                                                 : (1-xi2)*A() + 4*xi2*C();

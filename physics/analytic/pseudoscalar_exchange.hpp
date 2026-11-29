@@ -10,10 +10,13 @@
 #ifndef ANALYTIC_PSEUDOSCALAR_EXCHANGE_HPP
 #define ANALYTIC_PSEUDOSCALAR_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include <functional>
+
+using namespace jpacUtils;
 
 namespace jpacPhoto
 {
@@ -160,7 +163,7 @@ namespace jpacPhoto
                     
                     case (VECTOR): result = (_kinematics->is_photon()) ? -4 : -1; break;
 
-                    case (PSEUDOSCALAR): result = (_kinematics->is_photon()) ? 0 : 2*I/_mB; break;
+                    case (PSEUDOSCALAR): result = (_kinematics->is_photon()) ? 0 : 2.*I/_mB; break;
 
                     default: break;
                 };
@@ -176,9 +179,9 @@ namespace jpacPhoto
                 complex result = 0;
                 switch ( _kinematics->get_baryon() )
                 {
-                    case (HALFPLUS) : result = I*_lamT*csqrt( _t - (_mT-_mR)*(_mT-_mR)); break;
+                    case (HALFPLUS) : result = I*double(_lamT)*csqrt( _t - (_mT-_mR)*(_mT-_mR)); break;
                     
-                    case (THREEPLUS) : result = csqrt(2*_t/3)*(_qf/_mR)*csqrt( _t - (_mT+_mR)*(_mT+_mR)); break;
+                    case (THREEPLUS) : result = csqrt(2.*_t/3.)*(_qf/_mR)*csqrt( _t - (_mT+_mR)*(_mT+_mR)); break;
 
                     default: break;
                 };

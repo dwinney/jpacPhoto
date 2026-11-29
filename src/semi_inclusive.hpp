@@ -217,7 +217,7 @@ namespace jpacPhoto
         bool _regge = false;
         
         // Mass of the observed and target particles
-        double _mX2 = 0, _mT2 = M2_PROTON;
+        double _mX2 = 0, _mT2 = M_PROTON*M_PROTON;
 
         // Different parameterizations may use different variables which make things tricky
         // when integrating. So I include this flag (set to default as false):

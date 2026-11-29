@@ -16,9 +16,12 @@
 #ifndef STRUCTURE_FUNCTIONS_HPP
 #define STRUCTURE_FUNCTIONS_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "utilities.hpp"
 #include <Math/Interpolator.h>
+
+using namespace jpacUtils;
 
 namespace jpacPhoto
 {
@@ -103,7 +106,7 @@ namespace jpacPhoto
 
             double sigmaL = sigma_L(_isospin);
             
-            return prefactors() * (2*_x)/(1 + 4*M2_PROTON*_x*_x/_Q2) * (sigmaT + sigmaL);
+            return prefactors() * (2*_x)/(1 + 4*M_PROTON*M_PROTON*_x*_x/_Q2) * (sigmaT + sigmaL);
         };
 
         // ----------------------------------------------------------------------
@@ -219,14 +222,14 @@ namespace jpacPhoto
                 // Evaluate and store all quantities that do not depend on W or Q2
 
                 // Photon momenta at resonance mass
-                _KR    = (_m*_m - M2_PROTON) / (2*M_PROTON);
-                _KhatR = (_m*_m - M2_PROTON) / (2*_m);
+                _KR    = (_m*_m - M_PROTON*M_PROTON) / (2*M_PROTON);
+                _KhatR = (_m*_m - M_PROTON*M_PROTON) / (2*_m);
 
                 // Decay meson CM momenta at resonance mass
                 for (int i = 0; i < 3; i++)
                 {
                     if (_m <= M_PROTON + sqrt(_decay_m2[i])) continue;
-                    _pR[i] = sqrt(kallen(_m*_m, M2_PROTON, _decay_m2[i]))/(2*_m);
+                    _pR[i] = sqrt(kallen(_m*_m, M_PROTON*M_PROTON, _decay_m2[i]))/(2*_m);
                 };
             };
 
@@ -261,8 +264,8 @@ namespace jpacPhoto
                 if ( std::abs(_cachedW - W) < 1E-5 ) return;
                     
                 // Else recalculate quantites
-                _K    = (W*W - M2_PROTON) / (2*M_PROTON); // lab frame
-                _Khat = (W*W - M2_PROTON) / (2*W);        // CM  frame
+                _K    = (W*W - M_PROTON*M_PROTON) / (2*M_PROTON); // lab frame
+                _Khat = (W*W - M_PROTON*M_PROTON) / (2*W);        // CM  frame
 
                 // Virtual photon width
                 _gamma_photon = _gamma*pow(_Khat/_KhatR,2)*(_KhatR*_KhatR+_x*_x)/(_Khat*_Khat+_x*_x);
@@ -279,7 +282,7 @@ namespace jpacPhoto
                     if ( is_zero(_beta[i]) ) continue;
 
                     // Meson momentum in CM frame
-                    double p = sqrt(kallen(W*W, _decay_m2[i], M2_PROTON))/(2*W);
+                    double p = sqrt(kallen(W*W, _decay_m2[i], M_PROTON*M_PROTON))/(2*W);
 
                     // Energy dependent decay fraction
                     double betahat = _beta[i]*pow(p/_pR[i], 2*_ell+1+3*(i==1))*pow((_pR[i]*_pR[i]+_x*_x)/(p*p+_x*_x), _ell+2*(i==1));
@@ -324,7 +327,7 @@ namespace jpacPhoto
             double _m, _gamma;
 
             // Related to decay mesons 
-            std::array<double,3> _beta, _pR, _decay_m2 = {M2_PION, 4*M2_PION, M_ETA*M_ETA};
+            std::array<double,3> _beta, _pR, _decay_m2 = {M_PION*M_PION, 4*M_PION*M_PION, M_ETA*M_ETA};
 
             // Dampening factor 
             double _x;
@@ -368,13 +371,13 @@ namespace jpacPhoto
         double _nu, _x;
         
         // Energy variables
-        inline double nu(){ return (_s + _Q2 - M2_PROTON) / (2*M_PROTON); };
-        inline double  x(){ return _Q2 / (_s + _Q2 - M2_PROTON); };
+        inline double nu(){ return (_s + _Q2 - M_PROTON*M_PROTON) / (2*M_PROTON); };
+        inline double  x(){ return _Q2 / (_s + _Q2 - M_PROTON*M_PROTON); };
         
         // Kinematic prefactors connecting structure functions to sigma's
         inline double prefactors()
         {
-            double K = (_s - M2_PROTON)/(2*M_PROTON);
+            double K = (_s - M_PROTON*M_PROTON)/(2*M_PROTON);
             return M_PROTON * K / (4*PI*PI*ALPHA) / 389.39;
         };
       

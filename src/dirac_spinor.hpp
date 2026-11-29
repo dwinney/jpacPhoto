@@ -15,12 +15,32 @@
 #define DIRAC_SPINOR_HPP
 
 #include "utilities.hpp"
-#include "constants.hpp"
 #include "jpacUtils/math.hpp"
 
 namespace jpacPhoto
 {
     using namespace jpacUtils;
+
+    // ---------------------------------------------------------------------------
+    // Define 1, 0, and NaN for jpacPhoto custom data types (needed for covariants)
+    
+    template<typename T>
+    inline T NaN(){ return std::numeric_limits<T>::quiet_NaN(); };
+
+    template<>
+    inline complex NaN(){ return complex(std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()); };
+
+    template<typename T>
+    T zero();
+
+    template<>
+    inline complex zero() { return 0; };
+
+    template<typename T> 
+    T identity();
+
+    template<>
+    inline complex identity() { return 1; };
 
     // ---------------------------------------------------------------------------
     // Dirac index handling

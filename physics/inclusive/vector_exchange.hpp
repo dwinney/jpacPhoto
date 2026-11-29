@@ -17,7 +17,8 @@
 #ifndef INCLUSIVE_VECTOR_EXCHANGE_HPP       
 #define INCLUSIVE_VECTOR_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "semi_inclusive.hpp"
 #include "inclusive/structure_functions.hpp"
 
@@ -49,7 +50,7 @@ namespace jpacPhoto
                 update(s, t, M2);  // Recalculate form factors
 
                 // Form factors for rho and omega
-                double tprime  = t - TMINfromM2(s, M2_PROTON);
+                double tprime  = t - TMINfromM2(s, M_PROTON*M_PROTON);
                 std::array<double,3> beta = {  std::norm(_mX2 / (_mX2 - t)),
                                                exp(tprime/_lam2[1])/pow(1-tprime/0.71,-2), 
                                                exp(tprime/_lam2[2])/pow(1-tprime/0.71,-2)} ;
@@ -112,8 +113,8 @@ namespace jpacPhoto
             inline void update(double s, double t, double M2)
             {
                 // Dot products of all the relevant momenta
-                _pdotk = (s  - M2_PROTON)     / 2;
-                _pdotq = (M2 - M2_PROTON - t) / 2;
+                _pdotk = (s  - M_PROTON*M_PROTON)     / 2;
+                _pdotq = (M2 - M_PROTON*M_PROTON - t) / 2;
                 _kdotq = (t - _mX2)           / 2;
 
                 // The form factors of the top vertex
@@ -130,7 +131,7 @@ namespace jpacPhoto
                 // Expansion in cross section in terms of flip amplitudes
                 _gammas[0] =   M2*M2/(4*_pdotq*_kdotq)* _T2*_F2;
                 _gammas[1] = - M2/t * _T2*_F2;
-                _gammas[2] =   3*_F1*_T1 + (_kdotq/t)*_F1*_T2 + (_pdotq/t - M2_PROTON/_pdotq)*_F2*_T1 + _kdotq*_pdotq/t/t*_F2*_T2;
+                _gammas[2] =   3*_F1*_T1 + (_kdotq/t)*_F1*_T2 + (_pdotq/t - M_PROTON*M_PROTON/_pdotq)*_F2*_T1 + _kdotq*_pdotq/t/t*_F2*_T2;
             };  
 
             inline bool use_TX(){ return false; };

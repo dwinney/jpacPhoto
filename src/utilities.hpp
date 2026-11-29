@@ -10,7 +10,7 @@
 #define UTILITIES_HPP
 
 #include <ios>
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
 #include "jpacUtils/print.hpp"
 
 namespace jpacPhoto

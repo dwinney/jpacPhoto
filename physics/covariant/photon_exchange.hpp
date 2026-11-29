@@ -15,10 +15,12 @@
 #ifndef PHOTON_EXCHANGE_HPP
 #define PHOTON_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include "utilities.hpp"
+
+using namespace jpacUtils;
 
 namespace jpacPhoto 
 { 
@@ -163,7 +165,7 @@ namespace jpacPhoto
             {
                 // Recalculate form_factors 
                 double GE  =  G_E(-_t), GM = G_M(-_t);
-                double tau =  -_t/(4*M2_PROTON);
+                double tau =  -_t/(4*M_PROTON*M_PROTON);
 
                 auto u     = _covariants->u();    // Target spinor
                 auto ubar  = _covariants->ubar(); // Recoil spinor
@@ -188,7 +190,7 @@ namespace jpacPhoto
             // Conformal expansion variable
             inline double z_conformal(double Q2)
             {
-                double tcut = 4*M2_PION,       t0 = -0.7;
+                double tcut = 4*M_PION*M_PION, t0 = -0.7;
                 double x    = sqrt(tcut + Q2),  y = sqrt(tcut - t0);
                 return (x - y) / (x + y);
             };

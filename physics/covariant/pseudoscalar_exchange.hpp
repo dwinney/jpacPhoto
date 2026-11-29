@@ -11,7 +11,8 @@
 #ifndef COVARIANT_PSEUDOSCALAR_EXCHANGE_HPP
 #define COVARIANT_PSEUDOSCALAR_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include "contract.hpp"
@@ -20,6 +21,8 @@ namespace jpacPhoto
 {
     namespace covariant
     {
+        using namespace jpacUtils;
+        
         class pseudoscalar_exchange : public raw_amplitude
         {
             public:
@@ -164,7 +167,7 @@ namespace jpacPhoto
                                            if (_kinematics->is_photon()) result *= 4;  
                                            break;}
 
-                    case (PSEUDOSCALAR): { result = - contract(eps, q - 2 * q_p); 
+                    case (PSEUDOSCALAR): { result = - contract(eps, q - 2. * q_p); 
                                            break;}
 
                     default: return NaN<complex>();

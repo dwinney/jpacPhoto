@@ -13,7 +13,6 @@
 // [1] 	arXiv:2209.05882 [hep-ph]
 // ------------------------------------------------------------------------------
 
-#include "constants.hpp"
 #include "kinematics.hpp"
 #include "jpacUtils/plotter.hpp"
 #include "inclusive/pion_exchange.hpp"

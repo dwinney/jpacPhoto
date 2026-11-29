@@ -11,7 +11,6 @@
 #define AMPLITUDE_TEMPLATE_HPP
 
 // Basic includes
-#include "constants.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 

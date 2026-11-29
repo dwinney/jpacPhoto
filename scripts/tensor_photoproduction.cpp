@@ -14,7 +14,6 @@
 
 
 #include "jpacUtils/plotter.hpp"
-#include "constants.hpp"
 #include "regge/reggeon_exchange.hpp"
 
 void tensor_photoproduction()

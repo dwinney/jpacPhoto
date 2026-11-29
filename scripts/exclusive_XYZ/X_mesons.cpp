@@ -12,7 +12,6 @@
 // [1] arXiv:2008.01001 [hep-ph]
 // ---------------------------------------------------------------------------
 
-#include "constants.hpp"
 #include "kinematics.hpp"
 
 #include "jpacUtils/plotter.hpp"

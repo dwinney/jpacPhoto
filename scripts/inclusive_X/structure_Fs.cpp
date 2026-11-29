@@ -19,6 +19,8 @@
 
 #include "inclusive/structure_functions.hpp"
 #include "jpacUtils/plotter.hpp"
+#include "jpacUtils/math.hpp"
+#include "jpacUtils/pdg.hpp"
 
 void structure_Fs()
 {
@@ -30,7 +32,7 @@ void structure_Fs()
 
     double Wth = M_PROTON+M_PION + EPS;
     std::array<double,2> range = {M_PROTON+M_PION, 3};
-    auto xB = [&](double W, double t){ return -t / (W*W - M2_PROTON - t); };
+    auto xB = [&](double W, double t){ return -t / (W*W - M_PROTON*M_PROTON - t); };
 
     // C&B plot near threshold
     plotter plotter;

@@ -14,15 +14,20 @@
 #ifndef PIN_XSECTION_HPP
 #define PIN_XSECTION_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "utilities.hpp"
 #include <Math/Interpolator.h>
 #include "jpacUtils/data.hpp"
+
 
 namespace jpacPhoto
 {
     namespace inclusive
     {
+        using namespace jpacUtils;
+        using jpacUtils::complex;
+        
         // Path to SAID data files from main_dir()
         const std::string SAID_DATA_RELPATH = "/physics/inclusive/said";
 
@@ -57,7 +62,7 @@ namespace jpacPhoto
             };
 
             // Only available for on-shell beams so no q2 dependence
-            inline double operator()(double s, double q2 = M2_PION)
+            inline double operator()(double s, double q2 = M_PION*M_PION)
             {
                 if (_option == piN_xsection::kPDG)
                 {
@@ -80,7 +85,7 @@ namespace jpacPhoto
                     double fx1 = resonances(x1, q2, _option);
                     double fx2 = regge(x2);
                     double y  = (s - x1) / (x2 - x1);
-                    return fx1 *(1 - y) + fx2 * y;
+                    return fx1 *(1. - y) + fx2 * y;
                 }
                 else return regge(s);
             };
@@ -104,8 +109,8 @@ namespace jpacPhoto
             // Lab beam momentum
             inline static double pLab(double s)
             {
-                double Elab = (s - M2_PION - M2_PROTON) / (2.*M_PROTON); 
-                return sqrt(Elab*Elab - M2_PION);
+                double Elab = (s - M_PION*M_PION - M_PROTON*M_PROTON) / (2.*M_PROTON); 
+                return sqrt(Elab*Elab - M_PION*M_PION);
             };
 
             // ----------------------------------------------------------------------
@@ -141,9 +146,9 @@ namespace jpacPhoto
                 inline double sigma(int iso, double s)
                 {
                     double W    = sqrt(s);
-                    double E    = (s + M2_PROTON - M2_PION) / (2.*W);
-                    double Elab = (s - M2_PROTON - M2_PION) / (2.*M_PROTON);
-                    double qcm  = sqrt(kallen(s, M2_PROTON, M2_PION)) / (2.*W);
+                    double E    = (s + M_PROTON*M_PROTON - M_PION*M_PION) / (2.*W);
+                    double Elab = (s - M_PROTON*M_PROTON - M_PION*M_PION) / (2.*M_PROTON);
+                    double qcm  = sqrt(kallen(s, M_PROTON*M_PROTON, M_PION*M_PION)) / (2.*W);
 
                     double f1 = 0., f3 = 0., g1 = 0., g3 = 0.;
                     double fp, fm, gp, gm;
@@ -220,7 +225,7 @@ namespace jpacPhoto
 
             inline double resonances(double s, double q2, int opt)
             {
-                double bfpi  = kallen(s, q2, M2_PROTON) / kallen(s, M2_PION, M2_PROTON);
+                double bfpi  = kallen(s, q2, M_PROTON*M_PROTON) / kallen(s, M_PION*M_PION, M_PROTON*M_PROTON);
                 double sum = 0;
                 for (auto wave : _pws)
                 {
@@ -252,9 +257,9 @@ namespace jpacPhoto
 
                 inline double operator()(double s)
                 {
-                    int n     = (_tau + 1)/2;
-                    double nu = (s - M2_PROTON - M2_PION) / (2*M_PROTON); 
-                    complex signature_factor = (1+_tau*exp(-I*PI*_alpha0))/2;
+                    int n     = (_tau + 1)/2.;
+                    double nu = (s - M_PROTON*M_PROTON - M_PION*M_PION) / (2*M_PROTON); 
+                    complex signature_factor = (1.+double(_tau)*exp(-I*PI*_alpha0))/2.;
                     return - std::imag(_c * signature_factor * pow(nu / sqrt(_s0), _alpha0) * cgamma(n-_alpha0));
 
                 };

@@ -10,10 +10,13 @@
 #ifndef REGGE_VECTOR_EXCHANGE_HPP
 #define REGGE_VECTOR_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include "analytic/vector_exchange.hpp"
+
+using namespace jpacUtils;
 
 namespace jpacPhoto
 {
@@ -101,12 +104,12 @@ namespace jpacPhoto
                 
                 complex norm = - wigner_leading_coeff(1, _lam, _lamp) * _slope;
 
-                complex signature_factor  = (-1 + exp(-I*PI*alpha))/2;
+                complex signature_factor  = (-1. + exp(-I*PI*alpha))/2.;
 
-                complex half_angle_factor = pow( csqrt((1-_zt)/2), std::abs(_lam - _lamp)) 
-                                          * pow( csqrt((1+_zt)/2), std::abs(_lam + _lamp));
+                complex half_angle_factor = pow( csqrt((1.-_zt)/2.), std::abs(_lam - _lamp)) 
+                                          * pow( csqrt((1.+_zt)/2.), std::abs(_lam + _lamp));
 
-                complex barrier_factor = pow(2*_qi*_qf, 1 - _M);
+                complex barrier_factor = pow(2.*_qi*_qf, 1 - _M);
 
                 return norm * signature_factor * half_angle_factor / barrier_factor * cgamma(1-alpha) * pow(_s, alpha - _M);
             };  

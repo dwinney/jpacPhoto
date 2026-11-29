@@ -19,8 +19,9 @@
 #ifndef KINEMATICS_HPP
 #define KINEMATICS_HPP
 
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "key.hpp"
-#include "constants.hpp"
 #include "utilities.hpp"
 
 #include "TMath.h"
@@ -35,6 +36,7 @@
 namespace jpacPhoto
 {
     using namespace jpacUtils;
+    using jpacUtils::complex;
     
     // ---------------------------------------------------------------------------
     // The reaction kinematics object is intended to have all relevant kinematic quantities
@@ -244,10 +246,10 @@ namespace jpacPhoto
         private:
 
         // Masses
-        double _mB = 0.,       _mB2 = 0.;         // mass and mass squared of the "beam" 
-        double _mX = 0.,       _mX2 = 0.;         // mass and mass squared of the produced particle
-        double _mT = M_PROTON, _mT2 = M2_PROTON;  // mass of the target, assumed to be proton unless overriden
-        double _mR = M_PROTON, _mR2 = M2_PROTON;  // mass of the recoil baryon, assumed to be proton unless overriden
+        double _mB = 0.,       _mB2 = 0.;                 // mass and mass squared of the "beam" 
+        double _mX = 0.,       _mX2 = 0.;                 // mass and mass squared of the produced particle
+        double _mT = M_PROTON, _mT2 = M_PROTON*M_PROTON;  // mass of the target, assumed to be proton unless overriden
+        double _mR = M_PROTON, _mR2 = M_PROTON*M_PROTON;  // mass of the recoil baryon, assumed to be proton unless overriden
 
         // Masses are private to prevent them from being changed mid calculation 
         // Instead should be manipulated with public accessor and settor above

@@ -10,7 +10,7 @@
 #ifndef ANALYTIC_VECTOR_EXCHANGE_HPP
 #define ANALYTIC_VECTOR_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include <functional>
@@ -19,6 +19,8 @@ namespace jpacPhoto
 {
     namespace analytic
     {
+        using namespace jpacUtils;
+        
         class vector_exchange : public raw_amplitude
         {
             public:
@@ -182,7 +184,7 @@ namespace jpacPhoto
                     
                     case (VECTOR):       result = (abs(_lam) == 0) ? 1 + (1-abs(_lamB)*_mB/_mX) : (- csqrt(_t)/_mX); break;
 
-                    case (PSEUDOSCALAR): result = (_kinematics->is_photon()) ? -4*csqrt(_t) : csqrt(_t); break;
+                    case (PSEUDOSCALAR): result = (_kinematics->is_photon()) ? -4.*csqrt(_t) : csqrt(_t); break;
 
                     default: break;
                 };
@@ -209,7 +211,7 @@ namespace jpacPhoto
                     default: break;
                 };
 
-                return (_gBotV * vector + _gBotT * tensor)*csqrt(1 - pow(_mT-_mR,2)/_t);
+                return (_gBotV * vector + _gBotT * tensor)*csqrt(1. - pow(_mT-_mR,2)/_t);
             };
 
             // Spin-1 propagator in the t-channel

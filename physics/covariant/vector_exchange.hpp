@@ -10,7 +10,8 @@
 #ifndef COVARIANT_VECTOR_EXCHANGE_HPP
 #define COVARIANT_VECTOR_EXCHANGE_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include <functional>
@@ -19,6 +20,8 @@ namespace jpacPhoto
 {
     namespace covariant
     {
+        using namespace jpacUtils;
+        
         class vector_exchange : public raw_amplitude
         {
             public:

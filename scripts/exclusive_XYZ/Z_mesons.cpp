@@ -12,7 +12,6 @@
 // [1] arXiv:2008.01001 [hep-ph]
 // ---------------------------------------------------------------------------
 
-#include "constants.hpp"
 #include "kinematics.hpp"
 
 #include "jpacUtils/plotter.hpp"
@@ -37,7 +36,7 @@ void Z_mesons()
 
     // Pion trajectory parameters
     double slope = 0.7; // GeV-2
-    double inter = - M2_PION * slope;
+    double inter = - M_PION*M_PION * slope;
 
     // Zc(3900) couplings 
     double gc_jpsi  = 1.91; // psi coupling before VMD scaling

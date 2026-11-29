@@ -71,7 +71,7 @@ namespace jpacPhoto
         Type sum = jpacPhoto::zero<Type>();
         for (auto mu : LORENTZ_INDICES)
         {
-            sum += metric(mu) * left(mu) * right(mu);
+            sum += double(metric(mu)) * left(mu) * right(mu);
         };
         return sum;
     };
@@ -85,7 +85,7 @@ namespace jpacPhoto
         {
             for (auto nu : LORENTZ_INDICES)
             {
-                sum += metric({mu,nu}) * left(mu) * P(mu, nu) * right(nu);
+                sum += double(metric({mu,nu})) * left(mu) * P(mu, nu) * right(nu);
             }
         };
         return sum;
@@ -100,7 +100,7 @@ namespace jpacPhoto
         {
             for (auto nu : LORENTZ_INDICES)
             {
-                sum += metric(mu) * metric(nu) * contract(left(mu, nu), right(mu, nu));
+                sum += double(metric(mu) * metric(nu)) * contract(left(mu, nu), right(mu, nu));
             };
         };
         return sum;
@@ -130,7 +130,7 @@ namespace jpacPhoto
                         int eps = levi_civita(mu, alpha, beta, gamma);
                         if (eps == 0) continue;
 
-                        sum += eps * q1(mu) * q2(alpha) * q3(beta) * q4(gamma);
+                        sum += double(eps) * q1(mu) * q2(alpha) * q3(beta) * q4(gamma);
                     }
                 }
             }
@@ -158,11 +158,11 @@ namespace jpacPhoto
                         int eps = levi_civita(mu, alpha, beta, gamma);
                         if (eps == 0) continue;
 
-                        sum += eps * q1(alpha) * q2(beta) * q3(gamma);
+                        sum += double(eps) * q1(alpha) * q2(beta) * q3(gamma);
                     }
                 }
             }
-            q[+mu] = metric(mu) * sum;
+            q[+mu] = double(metric(mu)) * sum;
         };
 
         return lorentz_vector(q);

@@ -10,7 +10,8 @@
 #ifndef POMERON_HPP
 #define POMERON_HPP
 
-#include "constants.hpp"
+#include "jpacUtils/pdg.hpp"
+#include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 
@@ -18,6 +19,8 @@ namespace jpacPhoto
 {
     namespace regge 
     {
+        using namespace jpacUtils;
+        
         class pomeron_exchange : public raw_amplitude
         {
             public: 
