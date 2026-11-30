@@ -276,7 +276,7 @@ namespace jpacPhoto
     {
         if (s < _kinematics->sth()) return 0.;
         if (t > _kinematics->t_min(s) || t < _kinematics->t_max(s)) return 0.;
-        if (std::abs(perp_or_para) != 1) return jpacPhoto::NaN<double>();
+        if (std::abs(perp_or_para) != 1) return NAN;
         
         // Sum first half of amplitudes which are lam_gamma = +1
         std::vector<complex> cache = get_cache(s, t); int n = cache.size()/2;
@@ -299,7 +299,7 @@ namespace jpacPhoto
     {
         if ((s < _kinematics->sth()) || (t > _kinematics->t_min(s) || t < _kinematics->t_max(s)))
         {
-            return error("amplitude::K_LL - Outside physical region!", NaN<double>());
+            return error("amplitude::K_LL - Outside physical region!", NAN);
         };
 
         double sum = 0; 
@@ -318,7 +318,7 @@ namespace jpacPhoto
     {
         if ((s < _kinematics->sth()) || (t > _kinematics->t_min(s) || t < _kinematics->t_max(s)))
         {
-            return error("amplitude::A_LL - Outside physical region!", NaN<double>());
+            return error("amplitude::A_LL - Outside physical region!", NAN);
         };
 
         double sum = 0; 

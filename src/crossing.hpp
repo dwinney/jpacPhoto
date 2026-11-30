@@ -43,7 +43,7 @@ namespace jpacPhoto
 
             if (_amplitude->native_helicity_frame() == helicity_frame::U_CHANNEL)
             {   
-                return NaN<complex>();
+                return NAN;
             };
 
             if (!are_equal(_cached_s, s, _cache_tolerance) || !are_equal(_cached_t, t, _cache_tolerance))

@@ -17,7 +17,7 @@
 
 #include "jpacUtils/pdg.hpp"
 #include "kinematics.hpp"
-#include "amplitude.hpp"
+#include "covariants.hpp"
 #include "utilities.hpp"
 
 using namespace jpacUtils;
@@ -26,12 +26,12 @@ namespace jpacPhoto
 { 
     namespace covariant
     {  
-        class photon_exchange : public raw_amplitude
+        class photon_exchange : public covariant_amplitude
         {
             public: 
 
             photon_exchange(key k, kinematics xkinem)
-            : raw_amplitude(k, xkinem, "photon_exchange")
+            : covariant_amplitude(k, xkinem, "photon_exchange")
             { initialize(3); };           
             
             // -----------------------------------------------------------------------
@@ -40,7 +40,6 @@ namespace jpacPhoto
             inline complex helicity_amplitude(std::array<int,4> helicities, double s, double t)
             {
                 store(helicities, s, t);
-                _covariants->update(helicities, s, t);
 
                 complex result = contract( top_coupling(), bottom_coupling() ); // Contract indices
                 result /= (t - _mEx*_mEx); // Divide by photon propagator 

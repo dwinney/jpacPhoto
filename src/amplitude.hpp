@@ -14,7 +14,6 @@
 #include <memory>
 
 #include "kinematics.hpp"
-#include "covariants.hpp"
 
 #include "Math/GSLIntegrator.h"
 #include "Math/IntegrationTypes.h"
@@ -72,12 +71,12 @@ namespace jpacPhoto
         // So this constructor is actually not accessable other than through
         // new_amplitude
         raw_amplitude(key key, kinematics xkinem, std::string id = "amplitude")
-        : _kinematics(xkinem), _id(id), _covariants(std::make_unique<covariants>(xkinem))
+        : _kinematics(xkinem), _id(id)
         {};        
 
         // Sum constructor 
         raw_amplitude(key key, std::vector<amplitude> subamps, std::string id)
-        : _id(id), _covariants(nullptr)
+        : _id(id)
         {
             add(subamps);
         };
@@ -311,7 +310,7 @@ namespace jpacPhoto
         // Each amplitude may also store copies of all kinematic variables
         // to avoid having to pass them around
 
-        void store(std::array<int,4> helicities, double s, double t);
+        virtual void store(std::array<int,4> helicities, double s, double t);
 
         // Invariant masses and scattering angle
         double _s, _t, _u, _theta;
@@ -323,9 +322,6 @@ namespace jpacPhoto
         int _lamB, _lamX, _lamR, _lamT;
         // Net helicities
         int _lam, _lamp;
-
-        // Store of covariant quantities
-        std::unique_ptr<covariants> _covariants;
 
         // ---------------------------------------------------------------------------
         // When calculating observables we can cache helicity amplitudes to avoid

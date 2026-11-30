@@ -13,7 +13,7 @@
 #include "jpacUtils/pdg.hpp"
 #include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
-#include "amplitude.hpp"
+#include "covariants.hpp"
 #include <functional>
 
 namespace jpacPhoto
@@ -22,13 +22,13 @@ namespace jpacPhoto
     {
         using namespace jpacUtils;
         
-        class vector_exchange : public raw_amplitude
+        class vector_exchange : public covariant_amplitude
         {
             public:
 
             // Constructor
             vector_exchange(key k, kinematics xkinem)
-            : raw_amplitude(k, xkinem, "vector_exchange")
+            : covariant_amplitude(k, xkinem, "vector_exchange")
             {
                 initialize(5);
             };
@@ -40,7 +40,6 @@ namespace jpacPhoto
             {
                 // Save inputs
                 store(helicities, s, t);
-                _covariants->update(helicities, s, t);
 
                 complex result = contract(top_coupling(), propagator(), bottom_coupling());
                 if (_option == kNoFF) return result;

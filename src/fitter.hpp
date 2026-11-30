@@ -22,8 +22,12 @@
 #include "Math/Functor.h"
 #include "TRandom.h"
 
+#include "jpacUtils/data.hpp"
+
 namespace jpacPhoto
 {
+    using namespace jpacUtils;
+
     // ---------------------------------------------------------------------------
     // Structs for storing relevant info inside the fitter
 
@@ -353,8 +357,8 @@ namespace jpacPhoto
         inline std::vector<double> pars(){ return (_fit) ? _fit_pars : std::vector<double>(); };
 
         // Return value of fit function from last fit
-        inline double fcn()     { return (_fit) ? _fcn     : NaN<double>(); };
-        inline double fcn_dof() { return (_fit) ? _fcn_dof : NaN<double>(); };
+        inline double fcn()     { return (_fit) ? _fcn     : NAN; };
+        inline double fcn_dof() { return (_fit) ? _fcn_dof : NAN; };
         inline int    N_free()   { return _minuit->NFree(); };
         inline int    N_data()   { return _N; };
 

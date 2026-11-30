@@ -19,13 +19,12 @@ if (DYNAMIC_AMPTOOLS)
 endif()
 
 ROOT_GENERATE_DICTIONARY(G__JPACPHOTO
-    # amplitude.hpp
-    # partial_wave.hpp
+    amplitude.hpp
+    partial_wave.hpp
     kinematics.hpp
-    # dirac_spinor.hpp
-    # lorentz_tensor.hpp
-    # fitter.hpp
-    # semi_inclusive.hpp
+    lorentz_tensor.hpp
+    fitter.hpp
+    semi_inclusive.hpp
     LINKDEF JPACPHOTOLinkDef.h
 )
 add_library(JPACPHOTO SHARED ${SRC} G__JPACPHOTO.cxx )

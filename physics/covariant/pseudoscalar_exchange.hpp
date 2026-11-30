@@ -14,7 +14,7 @@
 #include "jpacUtils/pdg.hpp"
 #include "jpacUtils/math.hpp"
 #include "kinematics.hpp"
-#include "amplitude.hpp"
+#include "covariants.hpp"
 #include "contract.hpp"
 
 namespace jpacPhoto
@@ -23,13 +23,13 @@ namespace jpacPhoto
     {
         using namespace jpacUtils;
         
-        class pseudoscalar_exchange : public raw_amplitude
+        class pseudoscalar_exchange : public covariant_amplitude
         {
             public:
 
             // Constructor we specify the exchange particle mass
             pseudoscalar_exchange(key k, kinematics xkinem)
-            : raw_amplitude(k, xkinem, "pseudoscalar_exchange")
+            : covariant_amplitude(k, xkinem, "pseudoscalar_exchange")
             {
                 initialize(4);
             }
@@ -41,7 +41,6 @@ namespace jpacPhoto
             {
                 // Save inputs
                 store(helicities, s, t);
-                _covariants->update(helicities, s, t);
 
                 complex result = top_coupling() * propagator() * bottom_coupling();
                 

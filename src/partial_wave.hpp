@@ -14,12 +14,13 @@
 #include "kinematics.hpp"
 #include "amplitude.hpp"
 #include "crossing.hpp"
-
 #include <boost/math/quadrature/gauss_kronrod.hpp>
 #include <memory>
 
 namespace jpacPhoto
 {
+    using namespace jpacUtils;
+
     // Foward declare the PW amplitude
     class raw_partial_wave;
 
@@ -79,13 +80,13 @@ namespace jpacPhoto
                     int lamp = 2 * helicities[2] - helicities[3]; // Meson  - Recoil
                     if ( std::abs(lam) > _J || std::abs(lamp) > _J ) return 0.;
                     
-                    return (_J + 1) * wigner_d_half(_J, lam, lamp, _theta) * this->partial_wave(helicities, s);
+                    return double(_J + 1) * wigner_d_half(_J, lam, lamp, _theta) * this->partial_wave(helicities, s);
                 }
                 case helicity_frame::HELICITY_INDEPENDENT:
                 {
-                    return (2*_J+1) * legendre(_J, cos(_theta)) * this->partial_wave(s);
+                    return double(2*_J+1) * jpacUtils::legendre(_J, cos(_theta)) * this->partial_wave(s);
                 };
-                default: return NaN<complex>();
+                default: return NAN;
             };
         };
 

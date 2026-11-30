@@ -11,6 +11,7 @@
 #define COVARIANTS_HPP
 
 #include "kinematics.hpp"
+#include "amplitude.hpp"
 #include "bilinear.hpp"
 
 namespace jpacPhoto
@@ -109,6 +110,27 @@ namespace jpacPhoto
         // cos(theta) and sin(theta) of s-channel scattering angle
         double _cos, _sin;
         double _coshalf, _sinhalf;
+    };
+
+    // Exactly the same of a raw_amplitude except we have a covariants object which we update when we use store()
+    class covariant_amplitude : public raw_amplitude
+    {
+        public:
+
+        covariant_amplitude(key key, kinematics xkinem, std::string id = "covariant_amplitude")
+        : raw_amplitude(key, xkinem, id),  _covariants(std::make_unique<covariants>(xkinem))
+        {};
+
+        protected:
+
+        // Store of covariant quantities
+        std::unique_ptr<covariants> _covariants;
+
+        inline void store(std::array<int,4> helicities, double s, double t)
+        {
+            raw_amplitude::store(helicities, s, t);
+            _covariants->update(helicities, s, t);
+        };
     };
 };
 
