@@ -100,4 +100,4 @@ endif()
 ##-----------------------------------------------------------------------
 # Build core library 
 
-add_subdirectory(src)
+add_subdirectory(jpacPhoto)

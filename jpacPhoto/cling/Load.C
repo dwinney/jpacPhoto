@@ -19,7 +19,7 @@ void Load()
 
     // Load the main library files
     TString main_lib    = main_dir + "/lib/libJPACPHOTO." + lib_ext;
-    TString core        = main_dir + "/src"; 
+    TString core        = main_dir + "/jpacPhoto"; 
 
     // Supplementary header files 
     TString physics  = main_dir + "/physics";
@@ -58,7 +58,7 @@ void Load()
 
     TString AmpTools_dir  = gSystem->Getenv("AMPTOOLS");
     TString AmpTools_lib  = main_dir + "/lib/libAMPTOOLS." + lib_ext;
-    TString AmpTools_inc = main_dir + "/AmpTools";
+    TString AmpTools_inc  = main_dir + "/AmpTools";
 
     if (AmpTools_dir != "" && !gSystem->AccessPathName(AmpTools_lib.Data()))
     {

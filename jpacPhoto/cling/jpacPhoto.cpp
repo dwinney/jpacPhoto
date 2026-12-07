@@ -39,7 +39,7 @@ int main(int argc, char **argv)
     
     if (JPACPHOTO.Length() == 0) std::cout << "Environment variable JPACPHOTO not set!" << std::endl;
     
-    app->ProcessLine(".x $JPACPHOTO/src/cling/Load.C");
+    app->ProcessLine(".x $JPACPHOTO/jpacPhoto/cling/Load.C");
     app->ProcessLine(Form(".x %s", macroName.Data()));
     app->Terminate(0);
 
