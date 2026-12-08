@@ -136,7 +136,7 @@ void inclusives()
     p1.set_ranges({4.1, 7}, {1E-2, 2E3});
     p1.set_legend(0.27, 0.72);
     p1.set_labels( "#it{W}_{#gamma#it{p}}  [GeV]", "#sigma  [nb]");
-    p1.print_to_terminal(true);
+    p1.verbose(true);
     p1.shade_region({W_cm(22), 10}, {kBlack, 1001});
     print("chic1 (inclusive)"); divider(2);
     p1.add_curve( C_NT, [&](double W){ return intC->integrated_xsection(W*W, 0.7); }, solid(jpacColor::Blue, "#chi_{#it{c}1}"));
@@ -157,7 +157,7 @@ void inclusives()
     p3.set_legend(0.20, 0.17);
     p3.add_header("#chi_{c1}(1#it{P})");
     iC->set_option(vector_exchange::kReggeized); 
-    p3.print_to_terminal(true);
+    p3.verbose(true);
     p3.add_curve( HE, [&](double W){ return (irC->integrated_xsection(W*W)+eC_gam->integrated_xsection(W*W)) * 1E3; }, solid(jpacColor::Blue, "Total"));
     iC->set_parameters({0, gC_rho, gC_omega});
     p3.add_curve(HE, [&](double W){  return iC->integrated_xsection(W*W)     * 1E3; }, solid(jpacColor::Red,   "Inclusive #it{V} exchange"));
@@ -174,7 +174,7 @@ void inclusives()
     p2.set_labels( "#it{W}_{#gamma#it{p}}  [GeV]", "#sigma  [pb]");
     p2.set_legend(0.80, 0.17);
     p2.add_header("#it{X}(3872)");
-    p2.print_to_terminal(true);
+    p2.verbose(true);
     iX->set_option(vector_exchange::kReggeized);
     p2.add_curve( HE, [&](double W){ return (irX->integrated_xsection(W*W)+eX_gam->integrated_xsection(W*W)) * 1E3; }, solid(jpacColor::Blue));
     iX->set_parameters({0, gX_rho, gX_omega});

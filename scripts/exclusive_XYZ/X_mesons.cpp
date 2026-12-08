@@ -129,7 +129,7 @@ void X_mesons()
     p_low.set_logscale(false, true);
     p_low.set_curve_points(100);
     p_low.set_legend(0.3, 0.73);
-    p_low.print_to_terminal(true);
+    p_low.verbose(true);
     p_low.set_ranges({4, 7}, {2E-3, 800});
     p_low.set_labels( "#it{W_{#gammap}}  [GeV]", "#sigma(#gamma#it{p} #rightarrow #it{Xp})  [nb]");
     p_low.add_curve({4, 7}, [&](double W){ return ChiC1_L->integrated_xsection(W*W); }, solid(jpacColor::Blue, "#it{#chi}_{c1}"));
