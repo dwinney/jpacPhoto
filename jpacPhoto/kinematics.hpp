@@ -39,6 +39,19 @@ namespace jpacPhoto
     using jpacUtils::complex;
     
     // ---------------------------------------------------------------------------
+    // Frame conversion methods (specifically for photoproduction)
+
+    // Photon lab energy
+    double E_beam(double W);
+    // Center of mass energy given beam energy
+    double W_cm(double egam);
+    // Center of mass energy given beam energy
+    double s_cm(double egam);
+
+    // Kinematic function for 2->2 scattering (see eq. 5.23 in Byckling & Kajantie)
+    double G(double x, double y, double z, double u, double v, double w);
+
+    // ---------------------------------------------------------------------------
     // The reaction kinematics object is intended to have all relevant kinematic quantities
     // forthe reaction. Here you'll find the momenta and energies of all particles, angles,
     // invariant, etc.
@@ -68,7 +81,6 @@ namespace jpacPhoto
     enum quantum_numbers : uint { PARTICLE_ERROR, ANY, 
                            SCALAR, PSEUDOSCALAR, VECTOR, AXIALVECTOR, TENSOR, AXIALTENSOR,
                            HALFPLUS, HALFMINUS, THREEPLUS, THREEMINUS };
-
 
     // Forward declaration so we can rename ptr to kinematics as just kinematics
     // WE do this because we basically never want to work with a raw instance, but pass around a pointer

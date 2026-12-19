@@ -18,19 +18,6 @@ namespace jpacPhoto
     using namespace jpacUtils;
     
     // ---------------------------------------------------------------------------
-    // Frame conversion methods (specifically for photoproduction)
-
-    // Photon lab energy
-    double E_beam(double W);
-    // Center of mass energy given beam energy
-    double W_cm(double egam);
-    // Center of mass energy given beam energy
-    double s_cm(double egam);
-
-    // Kinematic function for 2->2 scattering (see eq. 5.23 in Byckling & Kajantie)
-    double G(double x, double y, double z, double u, double v, double w);
-
-    // ---------------------------------------------------------------------------
     // Importing data sets we'll need to be able to find the main directory from the 
     // top level one. Thus we need to be able to access the appropriate environment variable
     std::string main_dir();
