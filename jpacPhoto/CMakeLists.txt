@@ -1,6 +1,6 @@
 # BUILD LIBRARY FROM LOCAL FiLES FOR THE MAIN LIBRARY
-file(GLOB SRC "*.cpp") 
-include_directories($ENV{JPACPHOTO}/src)
+file(GLOB SRC "*.hpp" "*.cpp") 
+include_directories($ENV{JPACPHOTO}/jpacPhoto)
 
 # Optional rebuild ampTools 
 if (DYNAMIC_AMPTOOLS)
@@ -19,7 +19,7 @@ if (DYNAMIC_AMPTOOLS)
 endif()
 
 add_library(JPACPHOTO SHARED ${SRC})
-target_link_libraries( JPACPHOTO ${JPACUTILS} )
+target_link_libraries( JPACPHOTO JPACUTILS )
 target_link_libraries( JPACPHOTO ROOT::Core ROOT::MathMore ROOT::Matrix ROOT::RIO ROOT::Rint ROOT::Gpad ROOT::Hist)
 target_link_libraries( JPACPHOTO ${Boost_LIBRARIES})
 
@@ -31,5 +31,5 @@ install(TARGETS JPACPHOTO
 add_executable( jpacPhoto "cling/jpacPhoto.cpp" )
 target_link_libraries( jpacPhoto ROOT::Core ROOT::MathMore ROOT::Matrix ROOT::RIO ROOT::Rint ROOT::Gpad ROOT::Hist )
 target_link_libraries( jpacPhoto JPACPHOTO )
-target_link_libraries( jpacPhoto ${JPACUTILS} )
+target_link_libraries( jpacPhoto JPACUTILS )
 target_link_libraries( jpacPhoto ${Boost_LIBRARIES} )

@@ -48,17 +48,19 @@ else()
 endif()
 
 ##-----------------------------------------------------------------------
-# We need explicit link to jpacUtils
+## We need explicit link to jpacPlotter to visualize Dalitz plots
 
-if (NOT DEFINED ENV{JPACUTILS})
-    message(WARNING "-- JPACUTILS environment variable not set!")
+find_library(JPACUTILS_LIB REQUIRED
+    NAMES libJPACUTILS JPACUTILS jpacUtils
+    HINTS "$ENV{JPACUTILS}/lib")
+if (JPACUTILS_LIB)
+    include_directories($ENV{JPACUTILS})
+    add_library( JPACUTILS SHARED IMPORTED )
+    set_target_properties( JPACUTILS PROPERTIES IMPORTED_LOCATION ${JPACUTILS_LIB} )
+    message("-- Found jpacUtils: (${JPACUTILS_LIB})")
+else()
+    message(WARNING "-- jpacUtils not found!")
 endif()
-
-message("-- Environment variable JPACPUTILS found! ($ENV{JPACUTILS})")
-find_library(JPACUTILS REQUIRED
-                NAMES libJPACUTILS JPACUTILS jpacUtils
-                HINTS "$ENV{JPACUTILS}/lib")
-include_directories($ENV{JPACUTILS})
 
 ##-----------------------------------------------------------------------
 ## Look for BOOST
