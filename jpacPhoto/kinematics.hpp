@@ -162,7 +162,6 @@ namespace jpacPhoto
         };
 
         // ---------------------------------------------------------------------------
-        inline double threshold(){ return std::norm(_mX + _mR); };
         // Quantum numbers of produced meson. 
         
         inline std::array<int,2> get_meson_JP(){ return _mjp; };
