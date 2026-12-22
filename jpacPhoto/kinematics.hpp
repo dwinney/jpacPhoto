@@ -129,8 +129,11 @@ namespace jpacPhoto
         // -----------------------------------------------------------------------
         // Accessors and setters for masses 
 
-        inline double Wth(){ return (_mX + _mR); }; // square root of the threshold
+        inline double Wth(){ return (_mX + _mR); };   // square root of the threshold
         inline double sth(){ return Wth() * Wth(); }; // final state threshold
+
+        inline double threshold()      { return std::norm(_mX + _mR); };
+        inline double pseudothreshold(){ return std::norm(_mX - _mR); };
 
         // Assessor functions for masses
         inline double get_meson_mass() { return _mX; };
@@ -156,9 +159,10 @@ namespace jpacPhoto
 
             _virtual = true; 
             set_beam_mass(x);
-        }
+        };
 
         // ---------------------------------------------------------------------------
+        inline double threshold(){ return std::norm(_mX + _mR); };
         // Quantum numbers of produced meson. 
         
         inline std::array<int,2> get_meson_JP(){ return _mjp; };
