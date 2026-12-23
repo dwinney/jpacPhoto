@@ -3,7 +3,7 @@ cmake_policy(VERSION 3.30)
 
 project (jpacPhoto)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_FLAGS "-fPIC -O3") 
 set(CMAKE_BUILD_TYPE "Release")
 
@@ -29,7 +29,7 @@ list(APPEND CMAKE_MODULE_PATH "${ROOT_PREFIX}/share/root/cmake")
 # Find ROOT
 find_package(ROOT REQUIRED COMPONENTS MathMore)
 if (ROOT_FOUND)
-    message("-- ROOT found! (${ROOT_USE_FILE})")
+    message("-- Found ROOT: (${ROOT_USE_FILE})")
     #---Define useful ROOT functions and macros (e.g. ROOT_GENERATE_DICTIONARY)
     include(${ROOT_USE_FILE})
     list(APPEND CMAKE_PREFIX_PATH $ENV{ROOTSYS}) 
@@ -39,12 +39,15 @@ else()
 endif()
 
 ##-----------------------------------------------------------------------
-## Check if JPACPHOTO environment variable is set. 
+## Look for BOOST
 
-if (DEFINED ENV{JPACPHOTO})
-    message("-- Environment variable JPACPHOTO found ($ENV{JPACPHOTO})")
+set(BOOST_MIN_VERSION 1.68.0) # Need complex Gauss-Kronrod integration
+find_package(Boost ${BOOST_MIN_VERSION} REQUIRED)
+if (Boost_FOUND)
+    message("-- Found Boost: (${Boost_INCLUDE_DIRS})")
+    include_directories(${Boost_INCLUDE_DIRS})
 else()
-    message(WARNING "-- JPACPHOTO environment variable not set!")
+    message(SEND_ERROR "-- Boost not found!")
 endif()
 
 ##-----------------------------------------------------------------------
@@ -63,17 +66,13 @@ else()
 endif()
 
 ##-----------------------------------------------------------------------
-## Look for BOOST
+## Check if JPACPHOTO environment variable is set. 
 
-set(BOOST_MIN_VERSION 1.68.0) # Need complex Gauss-Kronrod integration
-find_package(Boost ${BOOST_MIN_VERSION} REQUIRED)
-if (Boost_FOUND)
-    message("-- Found Boost: ${Boost_INCLUDE_DIRS}")
-    include_directories(${Boost_INCLUDE_DIRS})
+if (DEFINED ENV{JPACPHOTO})
+    message("-- Found Environment variable JPACPHOTO: ($ENV{JPACPHOTO})")
 else()
-    message(SEND_ERROR "-- Boost not found!")
+    message(WARNING "-- JPACPHOTO environment variable not set!")
 endif()
-
 
 ##-----------------------------------------------------------------------
 ## If DYNAMIC_AMPTOOLS is set, look for the library

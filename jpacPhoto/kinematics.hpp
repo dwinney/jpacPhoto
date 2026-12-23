@@ -207,6 +207,9 @@ namespace jpacPhoto
         double initial_momentum(double s);
         double final_momentum(double s);
 
+        // Two-body phase space of final state
+        inline double phase_space(double s){ return final_momentum(s)/8/PI/sqrt(s); };
+
         // Energies of all the particles
         double beam_energy(double s);
         double target_energy(double s);
